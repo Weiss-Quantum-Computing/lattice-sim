@@ -44,7 +44,16 @@ polarization_rotator:
     value: "one arm per pair: 2 EOMs at 45 deg + quarter-wave plate; phi = pi at V_half_wave"
     status: thesis
     source: "Kumar p.60-66; Wu p.47-48; Du p.102 (new EOMs, independent voltages)"
-  v_half_wave_kV: {value: 5.5, status: thesis, note: "Transport-Optimizer uses 5.4 kV full scale"}
+  v_half_wave_kV: {value: 5.5, status: thesis, note: "superseded for the x pair by v90_measured_V"}
+  v90_measured_V:
+    value: {X1: 5128.3, X2: 5137.4}
+    status: current
+    source: "Trek-EOM-ILC REFERENCE.md sec. 10.1, optical campaign 31 Aug - 1 Sep 2026"
+    note: "volts at the Trek monitor for 90 deg from each series EOM; theta = (pi/2)(V1/V90_1 + V2/V90_2); depends on alignment, can drift"
+  nominal_full_scale_V:
+    value: 5400.0
+    status: convention
+    note: "voltage unit of Transport-Optimizer ramp files and of voltages quoted in this repo (theta = pi V / 5400). A guess by the Transport-Optimizer's author, not a calibration (stated by M. de Haan, 2026-11-19); only the shape is used, rescaled to the real rotation voltage in the lab"
   driver: {value: "Trek 610-series, 20 V/us", status: current}
   rotating_arm:
     value: {x: right, y: left, z: top}

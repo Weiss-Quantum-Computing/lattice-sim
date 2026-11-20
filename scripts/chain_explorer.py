@@ -686,7 +686,7 @@ class ChainWindow:
         grp = ttk.LabelFrame(body, text="Gate timing", padding=6)
         grp.pack(fill="x", pady=(8, 0))
         self.r_hold_v = self._row(grp, "Hold voltage", "V", 2900.0, 5400.0, DEFAULT_HOLD_V[3], 0,
-                                  "EOM voltage of the hold (θ = π V / 5400 V). Sets how far the packets of "
+                                  "Hold voltage on the nominal file scale (θ = π V / 5400 V; not the measured rotation voltage). Sets how far the packets of "
                                   "neighbouring atoms overlap: the gate's tuning knob.")
         ttk.Label(grp, text="Ramp:").pack(anchor="w", pady=(6, 0))
         self.ramp_var = tk.StringVar(value="robust")

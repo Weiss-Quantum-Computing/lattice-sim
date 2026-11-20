@@ -23,10 +23,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from design_suite_shape_robust import K0, Scorer, theta_of  # noqa: E402
 from fit_er316_calibration import load as load_calibration  # noqa: E402
+from lattice_sim.constants import V90_MEASURED_V  # noqa: E402
 
 DT = 2.0
 LEAD, HOLD = 200, 1000
-V90 = {"X1": 5128.3, "X2": 5137.4}
+V90 = V90_MEASURED_V
 CEIL = {"X1": 5594.0, "X2": 5924.0}
 S47_PHASE_RAD, S47_PHASE_REL = -1148.0339023756335, 1.1068138429910808   # suite_predictions.json
 REF_PHASE = S47_PHASE_RAD / S47_PHASE_REL

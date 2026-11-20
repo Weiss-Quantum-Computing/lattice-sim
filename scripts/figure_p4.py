@@ -14,12 +14,12 @@ import sys
 import matplotlib.pyplot as plt
 import numpy as np
 
-from lattice_sim.constants import A0
+from lattice_sim.constants import A0, NOMINAL_FULL_SCALE_V
 from lattice_sim.gates.collision import (MU, dis_channel_lengths, interaction_hz,
                                          scattering_operator, uniform_lengths)
 from lattice_sim.viz.style import COLORS, apply
 
-V_PI = 5400.0
+V_PI = NOMINAL_FULL_SCALE_V      # nominal file scale, not a calibration (constants.py)
 
 
 def main(out):

@@ -47,6 +47,7 @@ Slow scripts (minutes): `build_model_tables.py`, `build_profile_tables.py`,
 ## Conventions
 
 - Units: energies as frequencies E/h in Hz; fields in gauss (sensitivities in Hz/mG); positions in m; sequence times in µs; θ in rad (θ = π ↔ V_π).
+- Voltages: every ramp or stop **voltage** in this repo (ramp CSVs, Phase 4 stop points, `V_PI`) is on the *nominal file scale* `constants.NOMINAL_FULL_SCALE_V` = 5400 V per π, inherited from Transport-Optimizer. It is a guess, not a calibration (Maarten, 2026-11-19). The measured quarter-turn voltages are `constants.V90_MEASURED_V` (5128.3 / 5137.4 V for the two series x EOMs; they drift with alignment). Only the shape θ(t) is physical: the lab rescales it to the real rotation voltage (Trek-EOM-ILC targets, Supertime custom ramps). Use `constants.nominal_to_eom_volts()` before comparing a quoted voltage with the bench, and take both numbers from `constants.py`, never as literals.
 - Sign convention (x pair): the EO (rotating) arm side is +x; |4,−4⟩ moves toward it, |3,−3⟩ away (measured). Model: `rotation_sense=+1`, B_q at +45° in x–y. The ellipticity handedness `h` is **unknown**; results that depend on it are given for both signs.
 - Magic field |3,−1⟩↔|4,+1⟩: 1.39304 G (computed; theses quote 1.393 G).
 - The lattice scale used so far is the 10 kHz x trap (quarter depth). y and z are currently approximations (x scaled by depth).

@@ -22,7 +22,7 @@ Engines, each on the suite's trap-frequency scales K0 x {0.80, 0.85, 1, 1.15}
 
 Reported per target and engine: 1 - P0 at the end of the rise, the worst
 1 - P0 inside the stop-anywhere band (theta >= 126.7 deg, i.e. V >= 3800 of
-5400 in Transport-Optimizer units) during the rise, and 1 - P0 at the end
+5400 in Transport-Optimizer units, a nominal file scale and not a calibration) during the rise, and 1 - P0 at the end
 of the record (after the return). Also the differential light-shift phase
 (drag plus measured ellipticity) of the pair over one record.
 
@@ -52,6 +52,7 @@ from scipy.interpolate import CubicSpline
 from fit_er316_calibration import load as load_calibration
 from lattice_sim import cache
 from lattice_sim.atom.ground_state import magic_field
+from lattice_sim.constants import NOMINAL_FULL_SCALE_V, V90_MEASURED_V
 from lattice_sim.fields.extinction import ExtinctionProfile, read_rampol_er
 from lattice_sim.fields.lattice_pair import LatticePair
 from lattice_sim.fields.potential import StatePotential
@@ -60,9 +61,9 @@ from lattice_sim.motion.transport1d import PotentialTable, Transport1D
 
 ER_CSV = "data/measured/133-ms-SE-offset-neg2V-fine-2_extinction.csv"
 STATES = {"F3": (3, -3), "F4": (4, -3)}
-V90_DEFAULT = {"X1": 5128.3, "X2": 5137.4}
+V90_DEFAULT = V90_MEASURED_V
 SCALES = (0.80, 0.85, 1.0, 1.15)
-BAND_DEG = 3800.0 / 5400.0 * 180.0
+BAND_DEG = 3800.0 / NOMINAL_FULL_SCALE_V * 180.0
 DT_US = 0.5
 B_Q = magic_field() * np.array([np.cos(np.pi / 4), np.sin(np.pi / 4), 0.0])
 DEPTH_K0 = {"1/4": 0.94, "1/2": 1.33, "1/8": 0.67}     # trap-frequency scale per target-header depth

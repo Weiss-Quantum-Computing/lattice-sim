@@ -9,7 +9,7 @@
 3. Collision ramps (R3 for |3,+/-3>, R1 8 ms for |3,+/-1>) run out to a stop
    angle and straight back (no hold), under two scattering models: uniform
    2800 a0 (Du) and the DIS channel lengths. Scans the stop voltage over
-   2900-5400 V and reports where the collisional phase reaches pi/2 and pi,
+   2900-5400 V (nominal file scale, see lattice_sim.constants) and reports where the collisional phase reaches pi/2 and pi,
    with the leakage out of the |L:+m, R:-m> state.
 Usage: python scripts/p4_collision.py ER_CSV
 """
@@ -29,9 +29,9 @@ from lattice_sim.gates.collision import (MU, build_collision_model, collision_ra
                                          dis_channel_lengths, interaction_hz, overlap_density,
                                          scattering_operator, uniform_lengths)
 from lattice_sim.motion.transport1d import load_waveform
-from lattice_sim.constants import A0
+from lattice_sim.constants import A0, NOMINAL_FULL_SCALE_V
 
-V_PI = 5400.0
+V_PI = NOMINAL_FULL_SCALE_V      # nominal file scale, not a calibration (constants.py)
 TRANSVERSE_HZ = (8.0e3, 6.25e3)        # y, z trap frequencies at quarter depth (assumed)
 HOLD_VOLTAGES = (4340.0, 4785.0, 5155.0)
 RAMPS = {3: "data/R3_5ms_robust.csv", 1: "data/R1_8ms_robust.csv"}
@@ -82,7 +82,7 @@ def main(er_csv):
                       + ", ".join(f"U[{n}] {row[n]['U_hold_hz']/1e3:.2f} kHz" for n in ops)
                       + "; gaps " + ", ".join(f"{k:+d}: {v/1e3:+.1f}k" for k, v in gaps.items()))
             # gate design: stop the ramp at theta_hold with no hold; scan theta_hold
-            th_scan = np.pi * np.linspace(2900, 5400, 51) / V_PI
+            th_scan = np.pi * np.linspace(2900, V_PI, 51) / V_PI
             for name, op in ops.items():
                 curve = cm.ramp_phase_curve(t, th, th_scan, op)
                 results[f"scan_m{m}_h{h:+d}_{name}"] = {"theta": th_scan.tolist(), "phi": curve[:, 0].tolist(),

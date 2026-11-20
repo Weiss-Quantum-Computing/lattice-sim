@@ -8,6 +8,7 @@ import pytest
 import yaml
 
 from lattice_sim.atom.ground_state import magic_field
+from lattice_sim import constants
 from lattice_sim.constants import LATTICE_WAVELENGTH_M
 from lattice_sim.fields.lattice_pair import LatticePair
 from lattice_sim.gates import chain, collision
@@ -37,3 +38,24 @@ def test_magic_field_matches_the_parameter_file():
              for k, v in section.items() if k == "quantization_field_G")["value"]
     assert magic_field() == pytest.approx(b, abs=1e-5)
     assert np.linalg.norm(sidebands.nominal_site().b_lab_gauss) == pytest.approx(b, abs=1e-5)
+
+
+def test_voltage_scales_are_defined_once_and_match_the_parameter_file():
+    from lattice_sim.control import ramp_optimizer
+    rot = PARAMS["polarization_rotator"]
+    assert constants.NOMINAL_FULL_SCALE_V == rot["nominal_full_scale_V"]["value"]
+    assert constants.V90_MEASURED_V == rot["v90_measured_V"]["value"]
+    assert ramp_optimizer.V_PI == chain.V_PI_V == constants.NOMINAL_FULL_SCALE_V
+    assert chain.voltage_to_theta(constants.NOMINAL_FULL_SCALE_V) == pytest.approx(np.pi)
+
+
+def test_nominal_volts_convert_to_the_measured_scale():
+    # the full nominal scale is theta = pi: each series EOM at its own V90
+    full = constants.nominal_to_eom_volts(constants.NOMINAL_FULL_SCALE_V)
+    assert full == pytest.approx(constants.V90_MEASURED_V)
+    theta = constants.nominal_to_theta(4301.0)
+    volts = constants.nominal_to_eom_volts(4301.0)
+    back = (np.pi / 2) * sum(volts[ch] / constants.V90_MEASURED_V[ch] for ch in volts)
+    assert back == pytest.approx(theta) and constants.theta_to_nominal(theta) == pytest.approx(4301.0)
+    assert volts["X1"] == pytest.approx(4301.0 * 5128.3 / 5400.0)
+

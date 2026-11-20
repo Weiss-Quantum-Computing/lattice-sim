@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from lattice_sim.atom.ground_state import magic_field
+from lattice_sim.constants import NOMINAL_FULL_SCALE_V
 from lattice_sim.fields.lattice_pair import LatticePair
 from lattice_sim.fields.potential import StatePotential
 from lattice_sim.motion.transport1d import load_waveform
@@ -37,7 +38,7 @@ def main(out):
 
     a = ax[0, 0]
     a.plot(t / 1e3, theta / np.pi, color="0.15")
-    a.axhspan(3800 / 5400, 1.0, color="0.9", lw=0)
+    a.axhspan(3800 / NOMINAL_FULL_SCALE_V, 1.0, color="0.9", lw=0)
     a.set_xlabel("Time (ms)"), a.set_ylabel(r"Rotation angle $\theta/\pi$")
     a.text(0.2, 0.86, "stop-anywhere band\n(V ≥ 3.8 kV)", fontsize=6, color="0.35")
 

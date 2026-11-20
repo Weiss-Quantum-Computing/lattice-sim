@@ -27,7 +27,7 @@ import numpy as np
 from scipy.linalg import eig_banded
 
 from ..cache import inputs_record
-from ..constants import H, HBAR, MASS_CS
+from ..constants import H, HBAR, MASS_CS, NOMINAL_FULL_SCALE_V
 
 THETA_TOLERANCE_RAD = 1e-6           # PotentialTable.at warns beyond this outside the table
 MONOTONIC_TOLERANCE_V = 2.0          # load_waveform: larger drops are not noise (a return leg, ripple)
@@ -177,9 +177,9 @@ class Transport1D:
         return out + (np.array(states),) if keep_states else out
 
 
-def load_waveform(path, v_full_scale=5400.0, max_drop_v=MONOTONIC_TOLERANCE_V):
+def load_waveform(path, v_full_scale=NOMINAL_FULL_SCALE_V, max_drop_v=MONOTONIC_TOLERANCE_V):
     """Read a Transport-Optimizer ramp; return t (us), theta (rad) and the
-    voltage (V). The voltage is made monotonic (running maximum), which only
+    voltage (V, on the file's nominal scale: theta = pi V / v_full_scale). The voltage is made monotonic (running maximum), which only
     removes noise: a drop of more than max_drop_v below the running maximum
     (a forward + return record, ILC ripple) raises ValueError instead of being
     flattened into a hold. max_drop_v=np.inf accepts any file."""

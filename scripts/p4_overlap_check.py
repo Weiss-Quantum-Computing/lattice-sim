@@ -10,6 +10,7 @@ import json
 import numpy as np
 from scipy.integrate import trapezoid
 
+from lattice_sim.constants import NOMINAL_FULL_SCALE_V
 from lattice_sim.gates.collision import oscillator_width
 from lattice_sim.motion.transport1d import PotentialTable, Transport1D, harmonic_parameters
 
@@ -26,7 +27,7 @@ def main():
         cr, fr = harmonic_parameters(tr)
         el, er_ = Transport1D(tl), Transport1D(tr)
         for v in volts:
-            th = np.pi * v / 5400
+            th = np.pi * v / NOMINAL_FULL_SCALE_V
             psi_l, _ = el.ground_state(th)
             psi_r, _ = er_.ground_state(th)
             x = np.linspace(-1e-6, A + 1e-6, 40001)
