@@ -18,6 +18,7 @@ Usage: python scripts/jitter_20261102.py ["~/Desktop/Data/Camera Control/2026110
 """
 
 import csv
+import gzip
 import os
 import re
 import sys
@@ -41,10 +42,18 @@ UM_PER_PX = 0.52
 ALLAN_N = (1, 2, 3, 5, 10, 20)
 
 
+def open_raw(fn):
+    """NNN.txt, or NNN.txt.gz (gzip archive copy) when the .txt is absent"""
+    fn = str(fn)
+    if os.path.exists(fn):
+        return open(fn, "rb")
+    return gzip.open(fn + ".gz", "rb")
+
+
 def timestamps(fn):
     pat = re.compile(rb"^\d{4}-\d{2}-\d{2}-\d{2}:\d{2}:\d{2}")
     out = []
-    with open(fn, "rb") as fh:
+    with open_raw(fn) as fh:
         for line in fh:
             if pat.match(line):
                 out.append(line.strip().decode())
