@@ -19,7 +19,9 @@ Trek conversion VIs):
 Angle calibration. The polarization rotation is linear in the EO voltage
 (Pockels cell + quarter-wave plate). X has two EOs in series:
 theta_x = 90 deg (dV1 / V90_X1 + dV2 / V90_X2), with V90 = 11.412 and 9.99 EO V
-(SEQUENCE_VALUES_BRIEF, the Trek conversion VIs), dV from rest. The y and z
+(SEQUENCE_VALUES_BRIEF, the Trek conversion VIs), dV from rest. These are
+Supertime EO-volt user units, not the Trek output volts of
+constants.V90_MEASURED_V (5128.3 / 5137.4 V) or the 5400 V file scale. The y and z
 EOs (one each) have no documented 90-degree point. Two hypotheses:
   'single' : each y/z EO has the mean x-EO calibration (V90 = 10.70 EO V), so
              a y/z step rotates half as far as the same step on x (two EOs);
@@ -43,7 +45,7 @@ os.chdir(Path(__file__).resolve().parents[1])
 from lattice_sim.cooling import psc  # noqa: E402
 
 V90_X1, V90_X2 = 11.412, 9.99
-V90_YZ_SINGLE = 0.5 * (V90_X1 + V90_X2)      # ASSUMPTION ('single'); data request 32
+V90_YZ_SINGLE = 0.5 * (V90_X1 + V90_X2)      # ASSUMPTION ('single'); data request 43
 REST = {"x": 0.012, "y": -0.051, "z": 0.056}
 CURRENT = {   # EO volts: (loop-1 -2, loop-1 -1, loop-2 -2, loop-2 -1)
     "x": (0.512, 0.312, 0.650, 0.512),

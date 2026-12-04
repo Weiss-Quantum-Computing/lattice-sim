@@ -37,6 +37,7 @@ from scipy.optimize import differential_evolution, minimize
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fit_er316_calibration import load as load_calibration  # noqa: E402
+from lattice_sim.constants import V90_MEASURED_V  # noqa: E402
 from lattice_sim.motion.fast_gaussian import propagate_scenarios  # noqa: E402
 
 K0 = 0.94                      # quarter intensity / calibration trap frequency (suite README)
@@ -44,7 +45,7 @@ THETA_W_DEG = 180.0
 SCALES = np.array([0.80, 0.85, 0.92, 1.00, 1.10, 1.15])
 WEIGHTS = np.array([0.3, 1.0, 1.0, 1.0, 1.0, 1.0])   # x0.80 (planes 7-8) counted at 30 %, as in the suite
 SLEW_CAP = 9.0                 # V/us per EOM; 10 V/us at the assumed 200 pF, N15 runs at 9.3
-V90 = {"X1": 5128.3, "X2": 5137.4}
+V90 = V90_MEASURED_V
 DT_US = 0.5
 STATES = ("F3", "F4")
 

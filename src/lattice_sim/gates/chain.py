@@ -52,6 +52,7 @@ from scipy.interpolate import CubicSpline
 
 from ..atom.ground_state import magic_field
 from ..spin.pulses import rotation
+from ..constants import NOMINAL_FULL_SCALE_V
 from .collision import (MU, CollisionModel, collision_ramp, dis_channel_lengths, interaction_hz,
                         oscillator_width, scattering_operator, uniform_lengths)
 
@@ -61,7 +62,7 @@ REFERENCE_DIR = DATA_DIR / "reference"
 MEASURED_ER_CSV = DATA_DIR / "measured" / "133-ms-SE-offset-neg2V-fine-2_extinction.csv"
 ROBUST_RAMPS = {3: DATA_DIR / "R3_5ms_robust.csv", 1: DATA_DIR / "R1_8ms_robust.csv"}  # Phase 4 choice
 
-V_PI_V = 5400.0                       # EOM voltage at theta = pi (repo convention)
+V_PI_V = NOMINAL_FULL_SCALE_V         # nominal file scale per pi of rotation; not a calibration (constants.py)
 LATTICE_SPACING_M = 4.8374e-6
 TRANSVERSE_HZ = (8.0e3, 6.25e3)       # y, z trap frequencies at quarter depth (assumed, as Phase 4)
 PHASE4_TRAP_HZ = 10e3                 # x trap scale of Phase 4 (quarter depth)

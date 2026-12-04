@@ -15,10 +15,11 @@ import json
 
 import numpy as np
 
+from lattice_sim.constants import NOMINAL_FULL_SCALE_V
 from lattice_sim.gates.collision import collision_ramp
 from lattice_sim.motion.transport1d import PotentialTable, Transport1D, load_waveform
 
-V_PI = 5400.0
+V_PI = NOMINAL_FULL_SCALE_V      # nominal file scale, not a calibration (constants.py)
 RAMPS = {3: "data/R3_5ms_robust.csv", 1: "data/R1_8ms_robust.csv"}
 MODELS = ("uniform 2800 a0", "DIS")
 TARGETS = (0.5, 1.0)                     # collisional phase in units of pi

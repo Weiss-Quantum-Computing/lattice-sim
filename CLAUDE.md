@@ -14,6 +14,12 @@ python -m pytest -q                     # ~3.5 min (200-220 s on the lab PC, Oct
 python scripts/<name>.py [args]         # scripts chdir to the repo root; paths are repo-relative
 ```
 
+While working, run only the test files that cover the change (`python -m pytest -q tests/test_<area>.py`); the whole
+suite before each commit. The node checks of the JS engines (`tests/test_cluster.py`) are skipped where `node` is
+not installed (E1-053327 has none). On E1-053327 (2026-12-04) there is no conda and the system Pythons 3.9 / 3.12
+have no scipy: make a venv under `%USERPROFILE%`, never in a scratch folder, and run Tk windows (the explorers)
+through `%LOCALAPPDATA%\claude-tools\run_hidden.py`.
+
 Slow scripts (minutes): `build_model_tables.py`, `build_profile_tables.py`,
 `build_harmonic_scenarios.py`, `design_robust_ramp.py`. Their outputs
 (`data/*.npz`) are git-ignored caches; regenerate in this order when needed:
@@ -38,6 +44,9 @@ Slow scripts (minutes): `build_model_tables.py`, `build_profile_tables.py`,
 - `scripts/score_suite.py` — scores a folder of ILC target pairs (the ramp A/B suite format, X1/X2 volts on a 2 µs grid) with the calibration, the first-principles model and, with `--split`, the full tables; `scripts/figure_model_vs_calibration.py` shows where model and calibration disagree.
 - `scripts/design_suite_shape_robust.py` — suite-format rise robust to calibration and model shapes (exact Gaussian minimax, DE); `export_suite_target.py` writes it as an ILC target pair; `validate_suite_rs.py` checks it split-step on the full tables; `ramps/suite/` holds the exported targets (RS25).
 - `src/lattice_sim/cluster` — cluster-state model: fillings and bonds (`lattice.py`), the experiment sequence as a Clifford circuit with Pauli noise presets (`sequence.py`), stabilizers, measurement settings, entropy and sampled ⟨S_i⟩ (`stabilizers.py`); Stim is the reference (`pip install stim`, in the dev extras). `tools/cluster_engine.js` is the browser engine (CHP tableau + Pauli frames), checked against Stim under node in `tests/test_cluster.py`; `tools/cluster_explorer_template.html` + `scripts/cluster_build_explorer.py` → `tools/cluster_explorer.html` (committed; rebuild after editing the template, engine or presets). `scripts/figure_cluster.py` → `figures/cluster_stabilizers.png`.
+- `src/lattice_sim/cooling` — projection sideband cooling: AFP pulses on the vibrational ladder (`afp.py`), optical pumping with recoil (`optical_pumping.py`), the 3D cooling cycle (`psc.py`); tests in `tests/test_cooling.py`. Scripts `scripts/psc_*.py` (pulse tables, ladders, analysis, comparison with measurements); `tools/psc_engine.js` is the browser/Node port of `psc.simulate_factorized`, fed by `scripts/psc_export_explorer.py`, with `tools/psc_explorer_template.html` + `scripts/psc_build_explorer.py` building its explorer page.
+- `scripts/camera_runs.py` — re-analyses CameraGui runs (.hist / .atom / .stat / .state): per-run re-thresholding, hops, losses, readout, displacement (the 2026-10 molasses analysis); `docs/lab_data_analysis_prompt.md` is the prompt to start a session that analyses new data with it.
+- `src/lattice_sim/noise` — an empty package (only `__init__.py`, 2026-12-04).
 - `src/lattice_sim/viz/style.py` — the figure style; use `apply()` in new figure scripts.
 - `scripts/` — analyses and figures; `figures/` — committed outputs; `ramps/` — ramps in Transport-Optimizer CSV format for the experiment.
 - `params/apparatus.yaml` — apparatus parameters, each with `source` and `status` (current / thesis / computed / open). It is the reference, but no code loads it: the values are literals in the modules (spacing 4.8374 µm in `fields/lattice_pair.py`, `gates/collision.py`, `gates/chain.py`, `spin/pair_physics.py`, `spectra/sidebands.py`, `spectra/grid.py`, `spectra/beams.py` and some scripts; waist 60 µm; full-depth trap frequencies 19 / 16 / 12.5 kHz in `sidebands.nominal_site`). Change a value in the yaml and in the code together; `tests/test_apparatus_constants.py` checks the main ones agree.
@@ -47,6 +56,7 @@ Slow scripts (minutes): `build_model_tables.py`, `build_profile_tables.py`,
 ## Conventions
 
 - Units: energies as frequencies E/h in Hz; fields in gauss (sensitivities in Hz/mG); positions in m; sequence times in µs; θ in rad (θ = π ↔ V_π).
+- Voltages: every ramp or stop **voltage** in this repo (ramp CSVs, Phase 4 stop points, `V_PI`) is on the *nominal file scale* `constants.NOMINAL_FULL_SCALE_V` = 5400 V per π, inherited from Transport-Optimizer. It is a guess, not a calibration (Maarten, 2026-11-19). The measured quarter-turn voltages are `constants.V90_MEASURED_V` (5128.3 / 5137.4 V for the two series x EOMs; they drift with alignment). Only the shape θ(t) is physical: the lab rescales it to the real rotation voltage (Trek-EOM-ILC targets, Supertime custom ramps). Use `constants.nominal_to_eom_volts()` before comparing a quoted voltage with the bench, and take both numbers from `constants.py`, never as literals.
 - Sign convention (x pair): the EO (rotating) arm side is +x; |4,−4⟩ moves toward it, |3,−3⟩ away (measured). Model: `rotation_sense=+1`, B_q at +45° in x–y. The ellipticity handedness `h` is **unknown**; results that depend on it are given for both signs.
 - Magic field |3,−1⟩↔|4,+1⟩: 1.39304 G (computed; theses quote 1.393 G).
 - The lattice scale used so far is the 10 kHz x trap (quarter depth). y and z are currently approximations (x scaled by depth).

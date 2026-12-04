@@ -15,8 +15,9 @@ under different extinction ratios, ellipticity handedness and depth errors;
 scoring uses ``motion.fast_gaussian``. The result should be validated with
 the split-step engine on the full anharmonic potentials.
 
-Constraints: monotonic theta, EOM slew <= SLEW_V_PER_US for a full-scale
-voltage V_PI per pi of rotation.
+Constraints: monotonic theta, EOM slew <= SLEW_V_PER_US on the nominal file
+voltage scale V_PI per pi of rotation (constants.NOMINAL_FULL_SCALE_V; a file
+unit, not the measured rotation voltage, see constants.py).
 """
 
 from dataclasses import dataclass, field
@@ -24,9 +25,10 @@ from dataclasses import dataclass, field
 import numpy as np
 from scipy.optimize import minimize
 
+from ..constants import NOMINAL_FULL_SCALE_V
 from ..motion.fast_gaussian import propagate_scenarios
 
-V_PI = 5400.0
+V_PI = NOMINAL_FULL_SCALE_V      # nominal file scale, not a calibration
 
 
 @dataclass
